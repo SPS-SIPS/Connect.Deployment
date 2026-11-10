@@ -3,14 +3,49 @@
     "VerificationRequest": {
       "FieldMappings": [
         {
+          "InternalField": "Rail",
+          "UserField": "rail",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
           "InternalField": "Alias",
           "UserField": "accNo",
           "Type": "string"
         },
         {
+          "InternalField": "Alias",
+          "UserField": "accountNo",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "Alias",
+          "UserField": "invoiceIdOrUpr",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
           "InternalField": "Type",
           "UserField": "accType",
           "Type": "string"
+        },
+        {
+          "InternalField": "Type",
+          "UserField": "type",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "Type",
+          "UserField": "accountType",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
         },
         {
           "InternalField": "ToBIC",
@@ -27,37 +62,80 @@
     "CB_VerificationRequest": {
       "FieldMappings": [
         {
-          "InternalField": "Alias",
+          "InternalField": "InvoiceIdOrUpr",
+          "UserField": "invoiceIdOrUpr",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "AccountNo",
           "UserField": "accountNo",
-          "Type": "string"
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
         },
         {
           "InternalField": "Type",
           "UserField": "accountType",
-          "Type": "string"
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
         },
         {
-          "InternalField": "FromBIC",
+          "InternalField": "Agent",
           "UserField": "agent",
           "Type": "string"
         },
         {
+          "InternalField": "VerificationRequestId",
+          "UserField": "verificationRequestId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "PayerBankCode",
+          "UserField": "payerBankCode",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "PayerChannel",
+          "UserField": "payerChannel",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
           "InternalField": "VerificationId",
           "UserField": "verificationId",
+          "Type": "string",
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "FromBIC",
+          "UserField": "fromBIC",
           "Type": "string"
         }
       ]
     },
     "VerificationResponse": {
       "FieldMappings": [
-                {
+        {
           "InternalField": "Address",
           "UserField": "address",
-          "Type": "string"
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
         },
         {
           "InternalField": "IsVerified",
           "UserField": "isVerified",
+          "Type": "bool"
+        },
+        {
+          "InternalField": "IsP2G",
+          "UserField": "isP2G",
           "Type": "bool"
         },
         {
@@ -71,8 +149,18 @@
           "Type": "string"
         },
         {
+          "InternalField": "CreditorAccount",
+          "UserField": "creditorAccount",
+          "Type": "string"
+        },
+        {
           "InternalField": "AccountType",
           "UserField": "type",
+          "Type": "string"
+        },
+        {
+          "InternalField": "CreditorAccountType",
+          "UserField": "creditorAccountType",
           "Type": "string"
         },
         {
@@ -81,9 +169,115 @@
           "Type": "string"
         },
         {
+          "InternalField": "CreditorName",
+          "UserField": "creditorName",
+          "Type": "string"
+        },
+        {
           "InternalField": "Currency",
           "UserField": "account_currency",
-          "Type": "string"
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "Currency",
+          "UserField": "currency",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "InvoiceId",
+          "UserField": "invoiceId",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "Upr",
+          "UserField": "upr",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "BillReference",
+          "UserField": "billReference",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "Mda",
+          "UserField": "mda",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "MdaId",
+          "UserField": "mdaId",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "MdaCode",
+          "UserField": "mdaCode",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "ServiceCode",
+          "UserField": "serviceCode",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "AmountPayable",
+          "UserField": "amountPayable",
+          "Type": "double",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "Amount",
+          "UserField": "amount",
+          "Type": "double",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "DueDate",
+          "UserField": "dueDate",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "PayerReference",
+          "UserField": "payerReference",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "RemittanceInformation",
+          "UserField": "remittanceInformation",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "AmountLocked",
+          "UserField": "amountLocked",
+          "Type": "bool"
+        },
+        {
+          "InternalField": "CreditorLocked",
+          "UserField": "creditorLocked",
+          "Type": "bool"
         },
         {
           "InternalField": "SIPSRequestId",
@@ -93,12 +287,15 @@
         {
           "InternalField": "Parsed",
           "UserField": "parsed",
-          "Type": "object"
+          "Type": "object",
+          "OmitIfNull": true
         },
         {
           "InternalField": "BankName",
           "UserField": "bankName",
-          "Type": "string"
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
         }
       ]
     },
@@ -111,7 +308,12 @@
         },
         {
           "InternalField": "Reason",
-          "UserField": "message",
+          "UserField": "reason",
+          "Type": "string"
+        },
+        {
+          "InternalField": "AccountNo",
+          "UserField": "creditorAccount",
           "Type": "string"
         },
         {
@@ -121,7 +323,17 @@
         },
         {
           "InternalField": "AccountType",
+          "UserField": "creditorAccountType",
+          "Type": "string"
+        },
+        {
+          "InternalField": "AccountType",
           "UserField": "accountType",
+          "Type": "string"
+        },
+        {
+          "InternalField": "CreditorName",
+          "UserField": "creditorName",
           "Type": "string"
         },
         {
@@ -138,11 +350,103 @@
           "InternalField": "Currency",
           "UserField": "currency",
           "Type": "string"
+        },
+        {
+          "InternalField": "PaymentCurrency",
+          "UserField": "paymentCurrency",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Status",
+          "UserField": "status",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Message",
+          "UserField": "message",
+          "Type": "string"
+        },
+        {
+          "InternalField": "InvoiceId",
+          "UserField": "invoiceId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Upr",
+          "UserField": "upr",
+          "Type": "string"
+        },
+        {
+          "InternalField": "BillReference",
+          "UserField": "billReference",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Mda",
+          "UserField": "mda",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Mda",
+          "UserField": "mdaName",
+          "Type": "string"
+        },
+        {
+          "InternalField": "MdaId",
+          "UserField": "mdaId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "MdaCode",
+          "UserField": "mdaCode",
+          "Type": "string"
+        },
+        {
+          "InternalField": "AmountPayable",
+          "UserField": "amountPayable",
+          "Type": "double"
+        },
+        {
+          "InternalField": "AmountPayable",
+          "UserField": "amountDue",
+          "Type": "double"
+        },
+        {
+          "InternalField": "AmountPayable",
+          "UserField": "payableAmount",
+          "Type": "double"
         }
       ]
     },
     "PaymentRequest": {
       "FieldMappings": [
+        {
+          "InternalField": "Rail",
+          "UserField": "rail",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "SenderCountry",
+          "UserField": "papss.senderCountry",
+          "Type": "string"
+        },
+        {
+          "InternalField": "ReceiverCountry",
+          "UserField": "papss.receiverCountry",
+          "Type": "string"
+        },
+        {
+          "InternalField": "SenderCurrency",
+          "UserField": "papss.senderCurrency",
+          "Type": "string"
+        },
+        {
+          "InternalField": "ReceiverCurrency",
+          "UserField": "papss.receiverCurrency",
+          "Type": "string"
+        },
         {
           "InternalField": "ToBIC",
           "UserField": "agent",
@@ -164,9 +468,20 @@
           "Type": "string"
         },
         {
+          "InternalField": "TxId",
+          "UserField": "txId",
+          "Type": "string"
+        },
+        {
           "InternalField": "Amount",
           "UserField": "amount",
           "Type": "double"
+        },
+        {
+          "InternalField": "AmountPayable",
+          "UserField": "amountPayable",
+          "Type": "double",
+          "OmitIfNull": true
         },
         {
           "InternalField": "Currency",
@@ -199,13 +514,28 @@
           "Type": "string"
         },
         {
+          "InternalField": "CreditorName",
+          "UserField": "creditorName",
+          "Type": "string"
+        },
+        {
           "InternalField": "CreditorAccount",
           "UserField": "crAccount",
           "Type": "string"
         },
         {
+          "InternalField": "CreditorAccount",
+          "UserField": "creditorAccount",
+          "Type": "string"
+        },
+        {
           "InternalField": "CreditorAccountType",
           "UserField": "crAccountType",
+          "Type": "string"
+        },
+        {
+          "InternalField": "CreditorAccountType",
+          "UserField": "creditorAccountType",
           "Type": "string"
         },
         {
@@ -227,6 +557,32 @@
           "InternalField": "RemittanceInformation",
           "UserField": "narration",
           "Type": "string"
+        },
+        {
+          "InternalField": "PurposeCode",
+          "UserField": "purpose",
+          "Type": "string"
+        },
+        {
+          "InternalField": "BillReference",
+          "UserField": "billReference",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "Upr",
+          "UserField": "upr",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "InvoiceId",
+          "UserField": "invoiceId",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
         }
       ]
     },
@@ -234,12 +590,12 @@
       "FieldMappings": [
         {
           "InternalField": "DebtorAddress",
-          "UserField": "debtorPostalAddress",
+          "UserField": "debtorAddress",
           "Type": "string"
         },
         {
           "InternalField": "CreditorAddress",
-          "UserField": "creditorPostalAddress",
+          "UserField": "creditorAddress",
           "Type": "string"
         },
         {
@@ -323,6 +679,20 @@
           "Type": "string"
         },
         {
+          "InternalField": "InvoiceId",
+          "UserField": "invoiceId",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "Upr",
+          "UserField": "upr",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
           "InternalField": "Date",
           "UserField": "date",
           "Type": "datetime"
@@ -361,6 +731,11 @@
           "InternalField": "MsgId",
           "UserField": "msgId",
           "Type": "string"
+        },
+        {
+          "InternalField": "DebtorAgentBIC",
+          "UserField": "debtorAgentBIC",
+          "Type": "string"
         }
       ]
     },
@@ -389,6 +764,11 @@
         {
           "InternalField": "AcceptanceDate",
           "UserField": "acceptanceDate",
+          "Type": "datetime"
+        },
+        {
+          "InternalField": "AcceptanceDate",
+          "UserField": "acceptedAtUtc",
           "Type": "datetime"
         },
         {
@@ -423,6 +803,11 @@
         {
           "InternalField": "AcceptanceDate",
           "UserField": "acceptanceDate",
+          "Type": "datetime"
+        },
+        {
+          "InternalField": "AcceptanceDate",
+          "UserField": "acceptedAtUtc",
           "Type": "datetime"
         },
         {
@@ -594,6 +979,11 @@
           "Type": "datetime"
         },
         {
+          "InternalField": "AcceptanceDate",
+          "UserField": "acceptedAtUtc",
+          "Type": "datetime"
+        },
+        {
           "InternalField": "BizMsgIdr",
           "UserField": "bizMsgIdr",
           "Type": "string"
@@ -617,6 +1007,13 @@
     },
     "StatusRequest": {
       "FieldMappings": [
+        {
+          "InternalField": "Rail",
+          "UserField": "rail",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
         {
           "InternalField": "EndToEnd",
           "UserField": "endToEnd",
@@ -700,6 +1097,38 @@
     "ReturnRequest": {
       "FieldMappings": [
         {
+          "InternalField": "Rail",
+          "UserField": "rail",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "ToBIC",
+          "UserField": "toBIC",
+          "Type": "string"
+        },
+        {
+          "InternalField": "LocalInstrument",
+          "UserField": "lclInstrument",
+          "Type": "string"
+        },
+        {
+          "InternalField": "CategoryPurpose",
+          "UserField": "ctgPurp",
+          "Type": "string"
+        },
+        {
+          "InternalField": "OriginalAmount",
+          "UserField": "originalAmount",
+          "Type": "double"
+        },
+        {
+          "InternalField": "OriginalCurrency",
+          "UserField": "originalCurrency",
+          "Type": "string"
+        },
+        {
           "InternalField": "OriginalTxId",
           "UserField": "txId",
           "Type": "string"
@@ -723,6 +1152,484 @@
           "InternalField": "ReturnId",
           "UserField": "returnId",
           "Type": "string"
+        }
+      ]
+    },
+    "RecallRequest": {
+      "FieldMappings": [
+        {
+          "InternalField": "Rail",
+          "UserField": "rail",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "TxId",
+          "UserField": "txId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "EndToEndId",
+          "UserField": "endToEndId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Reason",
+          "UserField": "reason",
+          "Type": "string"
+        },
+        {
+          "InternalField": "RecallId",
+          "UserField": "recallId",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        }
+      ]
+    },
+    "ReadinessRequest": {
+      "FieldMappings": [
+        {
+          "InternalField": "Rail",
+          "UserField": "rail",
+          "Type": "string"
+        },
+        {
+          "InternalField": "PapssId",
+          "UserField": "papssId",
+          "Type": "string",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "Bic",
+          "UserField": "bic",
+          "Type": "string",
+          "OmitIfNull": true
+        }
+      ]
+    },
+    "ReadinessResponse": {
+      "FieldMappings": [
+        {
+          "InternalField": "Observation",
+          "UserField": "observation",
+          "Type": "object",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "Error",
+          "UserField": "error",
+          "Type": "object",
+          "OmitIfNull": true
+        }
+      ]
+    },
+    "ParticipantDiscoveryRequest": {
+      "FieldMappings": [
+        {
+          "InternalField": "Rail",
+          "UserField": "rail",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Online",
+          "UserField": "online",
+          "Type": "bool",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "Type",
+          "UserField": "type",
+          "Type": "string",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "Bic",
+          "UserField": "bic",
+          "Type": "string",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "PapssId",
+          "UserField": "papssId",
+          "Type": "string",
+          "OmitIfNull": true
+        }
+      ]
+    },
+    "ParticipantDiscoveryResponse": {
+      "FieldMappings": [
+        {
+          "InternalField": "Participants",
+          "UserField": "participants",
+          "Type": "object",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "Error",
+          "UserField": "error",
+          "Type": "object",
+          "OmitIfNull": true
+        }
+      ]
+    },
+    "FxRequest": {
+      "FieldMappings": [
+        {
+          "InternalField": "Rail",
+          "UserField": "rail",
+          "Type": "string"
+        },
+        {
+          "InternalField": "SenderCountry",
+          "UserField": "senderCountry",
+          "Type": "string"
+        },
+        {
+          "InternalField": "ReceiverCountry",
+          "UserField": "receiverCountry",
+          "Type": "string"
+        },
+        {
+          "InternalField": "SenderCurrency",
+          "UserField": "senderCurrency",
+          "Type": "string"
+        },
+        {
+          "InternalField": "ReceiverCurrency",
+          "UserField": "receiverCurrency",
+          "Type": "string"
+        },
+        {
+          "InternalField": "ReceiverBank",
+          "UserField": "receiverBank",
+          "Type": "string"
+        },
+        {
+          "InternalField": "LocalInstrument",
+          "UserField": "localInstrument",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Amount",
+          "UserField": "amount",
+          "Type": "decimal"
+        },
+        {
+          "InternalField": "IsInvoice",
+          "UserField": "isInvoice",
+          "Type": "bool"
+        },
+        {
+          "InternalField": "InvoiceCurrency",
+          "UserField": "invoiceCurrency",
+          "Type": "string",
+          "OmitIfNull": true
+        }
+      ]
+    },
+    "FxResponse": {
+      "FieldMappings": [
+        {
+          "InternalField": "Rates",
+          "UserField": "rates",
+          "Type": "object",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "SenderAmount",
+          "UserField": "senderAmount",
+          "Type": "object",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "ExchangeAmount",
+          "UserField": "exchangeAmount",
+          "Type": "object",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "ReceiverAmount",
+          "UserField": "receiverAmount",
+          "Type": "object",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "NationalFeeAmount",
+          "UserField": "nationalFeeAmount",
+          "Type": "object",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "FeeAmount",
+          "UserField": "feeAmount",
+          "Type": "object",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "Error",
+          "UserField": "error",
+          "Type": "object",
+          "OmitIfNull": true
+        }
+      ]
+    },
+    "PapssAdmissionResponse": {
+      "FieldMappings": [
+        {
+          "InternalField": "RequestMessageId",
+          "UserField": "requestMessageId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Code",
+          "UserField": "code",
+          "Type": "string"
+        },
+        {
+          "InternalField": "DurablyAdmitted",
+          "UserField": "durablyAdmitted",
+          "Type": "bool"
+        }
+      ]
+    },
+    "OperationResult": {
+      "FieldMappings": [
+        {
+          "InternalField": "RequestMessageId",
+          "UserField": "requestMessageId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Operation",
+          "UserField": "operation",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Direction",
+          "UserField": "direction",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Status",
+          "UserField": "status",
+          "Type": "string"
+        },
+        {
+          "InternalField": "GatewayState",
+          "UserField": "gatewayState",
+          "Type": "string"
+        },
+        {
+          "InternalField": "PapssOutcome",
+          "UserField": "papssOutcome",
+          "Type": "string"
+        },
+        {
+          "InternalField": "BankDeliveryState",
+          "UserField": "bankDeliveryState",
+          "Type": "string"
+        },
+        {
+          "InternalField": "VerificationId",
+          "UserField": "verificationId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "CounterpartyBic",
+          "UserField": "counterpartyBic",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Verified",
+          "UserField": "verified",
+          "Type": "bool"
+        },
+        {
+          "InternalField": "AccountName",
+          "UserField": "accountName",
+          "Type": "string"
+        },
+        {
+          "InternalField": "AccountNumber",
+          "UserField": "accountNumber",
+          "Type": "string"
+        },
+        {
+          "InternalField": "AccountType",
+          "UserField": "accountType",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Currency",
+          "UserField": "currency",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Reason",
+          "UserField": "reason",
+          "Type": "string"
+        },
+        {
+          "InternalField": "AdditionalInfo",
+          "UserField": "additionalInfo",
+          "Type": "string"
+        },
+        {
+          "InternalField": "AdmissionCode",
+          "UserField": "admissionCode",
+          "Type": "string"
+        },
+        {
+          "InternalField": "ReasonCode",
+          "UserField": "reasonCode",
+          "Type": "string"
+        },
+        {
+          "InternalField": "ReplyState",
+          "UserField": "replyState",
+          "Type": "string"
+        },
+        {
+          "InternalField": "CreatedAt",
+          "UserField": "createdAt",
+          "Type": "string"
+        },
+        {
+          "InternalField": "CompletedAt",
+          "UserField": "completedAt",
+          "Type": "string"
+        },
+        {
+          "InternalField": "DeadlineAt",
+          "UserField": "deadlineAt",
+          "Type": "string"
+        },
+        {
+          "InternalField": "AgeSeconds",
+          "UserField": "ageSeconds",
+          "Type": "int"
+        },
+        {
+          "InternalField": "TxId",
+          "UserField": "txId",
+          "Type": "string",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "EndToEndId",
+          "UserField": "endToEndId",
+          "Type": "string",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "MsgId",
+          "UserField": "msgId",
+          "Type": "string",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "Amount",
+          "UserField": "amount",
+          "Type": "decimal",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "LocalInstrument",
+          "UserField": "localInstrument",
+          "Type": "string",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "PaymentStatus",
+          "UserField": "paymentStatus",
+          "Type": "string",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "PaymentOutcome",
+          "UserField": "paymentOutcome",
+          "Type": "string",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "StatusReasonCode",
+          "UserField": "statusReasonCode",
+          "Type": "string",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "StatusAt",
+          "UserField": "statusAt",
+          "Type": "string",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "StatusConflict",
+          "UserField": "statusConflict",
+          "Type": "bool",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "ReturnId",
+          "UserField": "returnId",
+          "Type": "string",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "OriginalTxId",
+          "UserField": "originalTxId",
+          "Type": "string",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "OriginalEndToEndId",
+          "UserField": "originalEndToEndId",
+          "Type": "string",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "OriginalRequestMessageId",
+          "UserField": "originalRequestMessageId",
+          "Type": "string",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "Returns",
+          "UserField": "returns",
+          "Type": "object",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "Recalls",
+          "UserField": "recalls",
+          "Type": "object",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "OriginalPaymentOutcome",
+          "UserField": "originalPaymentOutcome",
+          "Type": "string",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "ResponseOverdue",
+          "UserField": "responseOverdue",
+          "Type": "bool",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "DecisionState",
+          "UserField": "decisionState",
+          "Type": "string",
+          "OmitIfNull": true
+        },
+        {
+          "InternalField": "StatusHistory",
+          "UserField": "statusHistory",
+          "Type": "object",
+          "OmitIfNull": true
         }
       ]
     },
@@ -770,6 +1677,872 @@
         {
           "InternalField": "Status",
           "UserField": "status",
+          "Type": "string"
+        }
+      ]
+    },
+    "CB_VerificationResult": {
+      "FieldMappings": [
+        {
+          "InternalField": "RequestMessageId",
+          "UserField": "requestMessageId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "OriginalMsgId",
+          "UserField": "originalMsgId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "VerificationId",
+          "UserField": "verificationId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Verified",
+          "UserField": "verified",
+          "Type": "bool"
+        },
+        {
+          "InternalField": "AccountNumber",
+          "UserField": "accountNumber",
+          "Type": "string"
+        },
+        {
+          "InternalField": "AccountType",
+          "UserField": "accountType",
+          "Type": "string"
+        },
+        {
+          "InternalField": "AccountName",
+          "UserField": "accountName",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Address",
+          "UserField": "address",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "Currency",
+          "UserField": "currency",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Reason",
+          "UserField": "reason",
+          "Type": "string"
+        },
+        {
+          "InternalField": "AdditionalInfo",
+          "UserField": "additionalInfo",
+          "Type": "string"
+        },
+        {
+          "InternalField": "FromBIC",
+          "UserField": "fromBIC",
+          "Type": "string"
+        },
+        {
+          "InternalField": "ToBIC",
+          "UserField": "toBIC",
+          "Type": "string"
+        },
+        {
+          "InternalField": "ResponseMessageId",
+          "UserField": "responseMessageId",
+          "Type": "string"
+        }
+      ]
+    },
+    "papss-callback-v1.CB_VerificationRequest": {
+      "FieldMappings": [
+        {
+          "InternalField": "InvoiceIdOrUpr",
+          "UserField": "invoiceIdOrUpr",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "AccountNo",
+          "UserField": "accountNo",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "Type",
+          "UserField": "accountType",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "Agent",
+          "UserField": "agent",
+          "Type": "string"
+        },
+        {
+          "InternalField": "VerificationRequestId",
+          "UserField": "verificationRequestId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "PayerBankCode",
+          "UserField": "payerBankCode",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "PayerChannel",
+          "UserField": "payerChannel",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "VerificationId",
+          "UserField": "verificationId",
+          "Type": "string",
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "FromBIC",
+          "UserField": "fromBIC",
+          "Type": "string"
+        }
+      ]
+    },
+    "papss-callback-v1.CB_VerificationResponse": {
+      "FieldMappings": [
+        {
+          "InternalField": "IsVerified",
+          "UserField": "isVerified",
+          "Type": "bool"
+        },
+        {
+          "InternalField": "Reason",
+          "UserField": "reason",
+          "Type": "string"
+        },
+        {
+          "InternalField": "AccountNo",
+          "UserField": "creditorAccount",
+          "Type": "string"
+        },
+        {
+          "InternalField": "AccountNo",
+          "UserField": "accountNo",
+          "Type": "string"
+        },
+        {
+          "InternalField": "AccountType",
+          "UserField": "creditorAccountType",
+          "Type": "string"
+        },
+        {
+          "InternalField": "AccountType",
+          "UserField": "accountType",
+          "Type": "string"
+        },
+        {
+          "InternalField": "CreditorName",
+          "UserField": "creditorName",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Name",
+          "UserField": "name",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Address",
+          "UserField": "address",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Currency",
+          "UserField": "currency",
+          "Type": "string"
+        },
+        {
+          "InternalField": "PaymentCurrency",
+          "UserField": "paymentCurrency",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Status",
+          "UserField": "status",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Message",
+          "UserField": "message",
+          "Type": "string"
+        },
+        {
+          "InternalField": "InvoiceId",
+          "UserField": "invoiceId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Upr",
+          "UserField": "upr",
+          "Type": "string"
+        },
+        {
+          "InternalField": "BillReference",
+          "UserField": "billReference",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Mda",
+          "UserField": "mda",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Mda",
+          "UserField": "mdaName",
+          "Type": "string"
+        },
+        {
+          "InternalField": "MdaId",
+          "UserField": "mdaId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "MdaCode",
+          "UserField": "mdaCode",
+          "Type": "string"
+        },
+        {
+          "InternalField": "AmountPayable",
+          "UserField": "amountPayable",
+          "Type": "double"
+        },
+        {
+          "InternalField": "AmountPayable",
+          "UserField": "amountDue",
+          "Type": "double"
+        },
+        {
+          "InternalField": "AmountPayable",
+          "UserField": "payableAmount",
+          "Type": "double"
+        }
+      ]
+    },
+    "papss-callback-v1.CB_PaymentRequest": {
+      "FieldMappings": [
+        {
+          "InternalField": "DebtorAddress",
+          "UserField": "debtorAddress",
+          "Type": "string"
+        },
+        {
+          "InternalField": "CreditorAddress",
+          "UserField": "creditorAddress",
+          "Type": "string"
+        },
+        {
+          "InternalField": "FromBIC",
+          "UserField": "fromBIC",
+          "Type": "string"
+        },
+        {
+          "InternalField": "LocalInstrument",
+          "UserField": "localInstrument",
+          "Type": "string"
+        },
+        {
+          "InternalField": "CategoryPurpose",
+          "UserField": "categoryPurpose",
+          "Type": "string"
+        },
+        {
+          "InternalField": "TxId",
+          "UserField": "txId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "EndToEndId",
+          "UserField": "endToEndId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Amount",
+          "UserField": "amount",
+          "Type": "double"
+        },
+        {
+          "InternalField": "Currency",
+          "UserField": "currency",
+          "Type": "string"
+        },
+        {
+          "InternalField": "DebtorName",
+          "UserField": "debtorName",
+          "Type": "string"
+        },
+        {
+          "InternalField": "DebtorAccount",
+          "UserField": "debtorAccount",
+          "Type": "string"
+        },
+        {
+          "InternalField": "DebtorAccountType",
+          "UserField": "debtorAccountType",
+          "Type": "string"
+        },
+        {
+          "InternalField": "CreditorName",
+          "UserField": "creditorName",
+          "Type": "string"
+        },
+        {
+          "InternalField": "CreditorAccount",
+          "UserField": "creditorAccount",
+          "Type": "string"
+        },
+        {
+          "InternalField": "CreditorAccountType",
+          "UserField": "creditorAccountType",
+          "Type": "string"
+        },
+        {
+          "InternalField": "CreditorAgentBIC",
+          "UserField": "creditorAgentBIC",
+          "Type": "string"
+        },
+        {
+          "InternalField": "CreditorIssuer",
+          "UserField": "creditorIssuer",
+          "Type": "string"
+        },
+        {
+          "InternalField": "RemittanceInformation",
+          "UserField": "remittanceInformation",
+          "Type": "string"
+        },
+        {
+          "InternalField": "InvoiceId",
+          "UserField": "invoiceId",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "Upr",
+          "UserField": "upr",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "Date",
+          "UserField": "date",
+          "Type": "datetime"
+        },
+        {
+          "InternalField": "ToBIC",
+          "UserField": "toBIC",
+          "Type": "string"
+        },
+        {
+          "InternalField": "SettlementMethod",
+          "UserField": "settlementMethod",
+          "Type": "string"
+        },
+        {
+          "InternalField": "ChargeBearer",
+          "UserField": "chargeBearer",
+          "Type": "string"
+        },
+        {
+          "InternalField": "BizMsgIdr",
+          "UserField": "bizMsgIdr",
+          "Type": "string"
+        },
+        {
+          "InternalField": "MsgDefIdr",
+          "UserField": "msgDefIdr",
+          "Type": "string"
+        },
+        {
+          "InternalField": "ClearingSystem",
+          "UserField": "clearingSystem",
+          "Type": "string"
+        },
+        {
+          "InternalField": "MsgId",
+          "UserField": "msgId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "DebtorAgentBIC",
+          "UserField": "debtorAgentBIC",
+          "Type": "string"
+        }
+      ]
+    },
+    "papss-callback-v1.CB_PaymentResponse": {
+      "FieldMappings": [
+        {
+          "InternalField": "EndToEndId",
+          "UserField": "endToEndId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Status",
+          "UserField": "status",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Reason",
+          "UserField": "reason",
+          "Type": "string"
+        },
+        {
+          "InternalField": "AdditionalInfo",
+          "UserField": "additionalInfo",
+          "Type": "string"
+        },
+        {
+          "InternalField": "AcceptanceDate",
+          "UserField": "acceptanceDate",
+          "Type": "datetime"
+        },
+        {
+          "InternalField": "AcceptanceDate",
+          "UserField": "acceptedAtUtc",
+          "Type": "datetime"
+        },
+        {
+          "InternalField": "TxId",
+          "UserField": "txId",
+          "Type": "string"
+        }
+      ]
+    },
+    "papss-callback-v1.CB_StatusRequest": {
+      "FieldMappings": [
+        {
+          "InternalField": "OriginalEndToEnd",
+          "UserField": "endToEndId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "OrgnlTxId",
+          "UserField": "txId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "FromBIC",
+          "UserField": "agent",
+          "Type": "string"
+        }
+      ]
+    },
+    "papss-callback-v1.CB_PaymentStatusResponse": {
+      "FieldMappings": [
+        {
+          "InternalField": "FromBIC",
+          "UserField": "fromBIC",
+          "Type": "string"
+        },
+        {
+          "InternalField": "LocalInstrument",
+          "UserField": "localInstrument",
+          "Type": "string"
+        },
+        {
+          "InternalField": "CategoryPurpose",
+          "UserField": "categoryPurpose",
+          "Type": "string"
+        },
+        {
+          "InternalField": "TxId",
+          "UserField": "txId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "EndToEndId",
+          "UserField": "endToEndId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Amount",
+          "UserField": "amount",
+          "Type": "double"
+        },
+        {
+          "InternalField": "Currency",
+          "UserField": "currency",
+          "Type": "string"
+        },
+        {
+          "InternalField": "DebtorName",
+          "UserField": "debtorName",
+          "Type": "string"
+        },
+        {
+          "InternalField": "DebtorAccount",
+          "UserField": "debtorAccount",
+          "Type": "string"
+        },
+        {
+          "InternalField": "DebtorAddress",
+          "UserField": "debtorPostalAddress",
+          "Type": "string"
+        },
+        {
+          "InternalField": "DebtorAccountType",
+          "UserField": "debtorAccountType",
+          "Type": "string"
+        },
+        {
+          "InternalField": "DebtorAgentBIC",
+          "UserField": "debtorAgentBIC",
+          "Type": "string"
+        },
+        {
+          "InternalField": "DebtorIssuer",
+          "UserField": "debtorIssuer",
+          "Type": "string"
+        },
+        {
+          "InternalField": "CreditorName",
+          "UserField": "creditorName",
+          "Type": "string"
+        },
+        {
+          "InternalField": "CreditorAddress",
+          "UserField": "creditorPostalAddress",
+          "Type": "string"
+        },
+        {
+          "InternalField": "CreditorAccount",
+          "UserField": "creditorAccount",
+          "Type": "string"
+        },
+        {
+          "InternalField": "CreditorAccountType",
+          "UserField": "creditorAccountType",
+          "Type": "string"
+        },
+        {
+          "InternalField": "CreditorAgentBIC",
+          "UserField": "creditorAgentBIC",
+          "Type": "string"
+        },
+        {
+          "InternalField": "CreditorIssuer",
+          "UserField": "creditorIssuer",
+          "Type": "string"
+        },
+        {
+          "InternalField": "RemittanceInformation",
+          "UserField": "remittanceInformation",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Date",
+          "UserField": "date",
+          "Type": "datetime"
+        },
+        {
+          "InternalField": "ToBIC",
+          "UserField": "toBIC",
+          "Type": "string"
+        },
+        {
+          "InternalField": "SettlementMethod",
+          "UserField": "settlementMethod",
+          "Type": "string"
+        },
+        {
+          "InternalField": "ChargeBearer",
+          "UserField": "chargeBearer",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Status",
+          "UserField": "status",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Reason",
+          "UserField": "reason",
+          "Type": "string"
+        },
+        {
+          "InternalField": "AdditionalInfo",
+          "UserField": "additionalInfo",
+          "Type": "string"
+        },
+        {
+          "InternalField": "AcceptanceDate",
+          "UserField": "acceptanceDate",
+          "Type": "datetime"
+        },
+        {
+          "InternalField": "AcceptanceDate",
+          "UserField": "acceptedAtUtc",
+          "Type": "datetime"
+        },
+        {
+          "InternalField": "BizMsgIdr",
+          "UserField": "bizMsgIdr",
+          "Type": "string"
+        },
+        {
+          "InternalField": "MsgDefIdr",
+          "UserField": "msgDefIdr",
+          "Type": "string"
+        },
+        {
+          "InternalField": "ClearingSystem",
+          "UserField": "clearingSystem",
+          "Type": "string"
+        },
+        {
+          "InternalField": "MsgId",
+          "UserField": "msgId",
+          "Type": "string"
+        }
+      ]
+    },
+    "papss-callback-v1.CB_ReturnRequest": {
+      "FieldMappings": [
+        {
+          "InternalField": "OrgnlTxId",
+          "UserField": "txId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "OriginalEndToEnd",
+          "UserField": "endToEndId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "FromBIC",
+          "UserField": "agent",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Reason",
+          "UserField": "reason",
+          "Type": "string"
+        },
+        {
+          "InternalField": "AdditionalInfo",
+          "UserField": "additionalInfo",
+          "Type": "string"
+        },
+        {
+          "InternalField": "ReturnId",
+          "UserField": "returnId",
+          "Type": "string"
+        }
+      ]
+    },
+    "papss-callback-v1.CB_ReturnResponse": {
+      "FieldMappings": [
+        {
+          "InternalField": "OrgnlTxId",
+          "UserField": "txId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "OriginalEndToEnd",
+          "UserField": "endToEndId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Status",
+          "UserField": "status",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Reason",
+          "UserField": "reason",
+          "Type": "string"
+        },
+        {
+          "InternalField": "AdditionalInfo",
+          "UserField": "additionalInfo",
+          "Type": "string"
+        }
+      ]
+    },
+    "papss-callback-v1.CB_CompletionNotification": {
+      "FieldMappings": [
+        {
+          "InternalField": "OriginalTxId",
+          "UserField": "txId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "OriginalEndToEndId",
+          "UserField": "endToEndId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Reason",
+          "UserField": "reason",
+          "Type": "string"
+        },
+        {
+          "InternalField": "AdditionalInfo",
+          "UserField": "additionalInfo",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Status",
+          "UserField": "status",
+          "Type": "string"
+        }
+      ]
+    },
+    "papss-callback-v1.CB_CompletionNotificationResponse": {
+      "FieldMappings": [
+        {
+          "InternalField": "Reason",
+          "UserField": "reason",
+          "Type": "string"
+        },
+        {
+          "InternalField": "AdditionalInfo",
+          "UserField": "additionalInfo",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Status",
+          "UserField": "status",
+          "Type": "string"
+        }
+      ]
+    },
+    "papss-callback-v1.CB_VerificationResult": {
+      "FieldMappings": [
+        {
+          "InternalField": "RequestMessageId",
+          "UserField": "requestMessageId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "OriginalMsgId",
+          "UserField": "originalMsgId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "VerificationId",
+          "UserField": "verificationId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Verified",
+          "UserField": "verified",
+          "Type": "bool"
+        },
+        {
+          "InternalField": "AccountNumber",
+          "UserField": "accountNumber",
+          "Type": "string"
+        },
+        {
+          "InternalField": "AccountType",
+          "UserField": "accountType",
+          "Type": "string"
+        },
+        {
+          "InternalField": "AccountName",
+          "UserField": "accountName",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Address",
+          "UserField": "address",
+          "Type": "string",
+          "OmitIfNull": true,
+          "OmitIfEmpty": true
+        },
+        {
+          "InternalField": "Currency",
+          "UserField": "currency",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Reason",
+          "UserField": "reason",
+          "Type": "string"
+        },
+        {
+          "InternalField": "AdditionalInfo",
+          "UserField": "additionalInfo",
+          "Type": "string"
+        },
+        {
+          "InternalField": "FromBIC",
+          "UserField": "fromBIC",
+          "Type": "string"
+        },
+        {
+          "InternalField": "ToBIC",
+          "UserField": "toBIC",
+          "Type": "string"
+        },
+        {
+          "InternalField": "ResponseMessageId",
+          "UserField": "responseMessageId",
+          "Type": "string"
+        }
+      ]
+    },
+    "papss-callback-v1.CB_RecallResult": {
+      "FieldMappings": [
+        {
+          "InternalField": "RecallId",
+          "UserField": "recallId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "TxId",
+          "UserField": "txId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "EndToEndId",
+          "UserField": "endToEndId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "Outcome",
+          "UserField": "outcome",
+          "Type": "string"
+        },
+        {
+          "InternalField": "ReasonCode",
+          "UserField": "reasonCode",
+          "Type": "string"
+        },
+        {
+          "InternalField": "ResponderId",
+          "UserField": "responderId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "SourceMessageId",
+          "UserField": "sourceMessageId",
+          "Type": "string"
+        },
+        {
+          "InternalField": "ReceivedAt",
+          "UserField": "receivedAt",
           "Type": "string"
         }
       ]
