@@ -21,7 +21,11 @@
                 "gateway",
                 "som_qr",
                 "configuration",
-                "offline_access"
+                "ui_admin",
+                "recon",
+                "dashboard",
+                "Admin",
+                "logs"
             ]
         }
     ],
@@ -50,6 +54,31 @@
             {
                 "name": "configuration",
                 "description": "Manage Configurations",
+                "attributes": {}
+            },
+            {
+                "name": "ui_admin",
+                "description": "Manage UI Admin",
+                "attributes": {}
+            },
+            {
+                "name": "recon",
+                "description": "Manage Recon",
+                "attributes": {}
+            },
+            {
+                "name": "dashboard",
+                "description": "Access Dashboard",
+                "attributes": {}
+            },
+            {
+                "name": "Admin",
+                "description": "Administrator Role",
+                "attributes": {}
+            },
+            {
+                "name": "logs",
+                "description": "View System Logs",
                 "attributes": {}
             }
         ]

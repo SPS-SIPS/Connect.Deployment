@@ -2,7 +2,7 @@ name: ${INSTITUTION_NAME:-agro}-sips-connect
 services:
   sips-connect:
     restart: unless-stopped
-    image: ghcr.io/sps-sips/sps-connect:2.0.0
+    image: ghcr.io/sps-sips/sps-connect:2.0.1
     environment:
       - DB_HOST=${DB_HOST:-sips-connect-db}
       - DB_PORT=5432
@@ -14,10 +14,12 @@ services:
     volumes:
       - ./logs:/logs:rw
       - ./certs:/certs:ro
+      - ./certs:/app/certs:ro
       - ./keys:/app/keys:rw
       - ./appsettings.json:/app/appsettings.json:rw
       - ./jsonAdapter.json:/app/jsonAdapter.json:rw
       - ./certs/tls.crt:/usr/local/share/ca-certificates/tls.crt:ro
+      - ./certs/papss-internal-tls.crt:/usr/local/share/ca-certificates/papss-internal-tls.crt:ro
     networks:
       - sips-network
   idp:
