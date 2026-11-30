@@ -1,7 +1,8 @@
 name: ${INSTITUTION_NAME:-agro}-sips-connect
 services:
   sips-connect:
-    image: ghcr.io/sps-sips/sps-connect:2.0.0
+    restart: unless-stopped
+    image: ghcr.io/sps-sips/sps-connect:2.0.3
     environment:
       - DB_HOST=${DB_HOST:-sips-connect-db}
       - DB_PORT=5432
@@ -13,10 +14,12 @@ services:
     volumes:
       - ./logs:/logs:rw
       - ./certs:/certs:ro
+      - ./certs:/app/certs:ro
       - ./keys:/app/keys:rw
       - ./appsettings.json:/app/appsettings.json:rw
       - ./jsonAdapter.json:/app/jsonAdapter.json:rw
       - ./certs/tls.crt:/usr/local/share/ca-certificates/tls.crt:ro
+      - ./certs/papss-internal-tls.crt:/usr/local/share/ca-certificates/papss-internal-tls.crt:ro
     networks:
       - sips-network
   idp:
@@ -41,6 +44,23 @@ services:
       - "${IDP_PORT:-9031}:${IDP_PORT:-8443}"
     networks:
       - sips-network
+  sips-connect-db:
+    image: postgres:16
+    restart: unless-stopped
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    env_file:
+      - ./.env
+    networks:
+      - sips-network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready", "-d", "postgres", "-U", "postgres"]
+      interval: '10s'
+      timeout: '30s'
+      retries: 5
+      start_period: '20s'
+    volumes:
+      - pg_data:/var/lib/postgresql/data
   loki:
     image: grafana/loki:2.9.7
     ports:
