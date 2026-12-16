@@ -32,13 +32,13 @@ You can configure the application ports by changing the corresponding variables 
 | Keycloak (IDP)  | IDP_PORT               | 8443:8443              | Identity provider (OIDC, HTTPS) |
 | Grafana         | GRAFANA_PORT           | 9083:3000              | Monitoring dashboard       |
 | Loki            | LOKI_PORT              | 3500:3100              | Log aggregation            |
-| Corebank        | CB_PORT                | 9082:8080              | Example consumer service   |
+| CoreBank Simulator | CB_PORT             | 9040:8080              | Local CoreBank API simulator |
 
 Change these variables in your `.env` file to suit your needs.
 
 ## Backend Callback Mode
 
-SIPS Connect calls one backend callback system per deployment. For the bundled mock CoreBank, keep the default `ISO20022_*_URL` values from `.env.example`.
+SIPS Connect calls the bundled CoreBank Simulator over the Compose network at `sips-corebank:8080`. The `ISO20022` endpoint URLs in `appsettings.json` target the simulator routes (`/api/CB/Verify`, `/Transfer`, `/Return`, `/Status`, and `/CompletionNotification`). Compose supplies matching test API credentials to both services. Use the simulator for development and integration testing only.
 
 For P2G UAT, set these values in `.env`:
 
@@ -65,18 +65,38 @@ To enable HTTPS for Keycloak and the Next.js portal, generate a self-signed cert
 
 ```sh
 # Remember to update the host ip address in san.cnf
-# 1. Generate a private key
-openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout tls.key -out tls.crt -config san.cnf -extensions req_ext
+# 1. Generate a private key and self-signed certificate
+openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout certs/tls.key -out certs/tls.crt -config san.cnf -extensions req_ext
 # 2. Convert the key and certificate to a PKCS#12 file (for Keycloak, set your own password)
-openssl pkcs12 -export -in tls.crt -inkey tls.key -out keycloak.p12 -name keycloak -password pass:YOUR_PASSWORD
-# Change YOUR_PASSWORD to a secure password
-# Change the permissions of the keycloak.p12 file t
-chmod 644 keycloak.p12
-# 4. Convert the key and certificate to a PFX file (for SIPS Connect, set your own password)
-openssl pkcs12 -export -in tls.crt -inkey tls.key -out sips-connect.pfx -name sips-connect -password pass:YOUR_PASSWORD
+openssl pkcs12 -export -in certs/tls.crt -inkey certs/tls.key -out certs/keycloak.p12 -name keycloak -password pass:YOUR_PASSWORD
+# 3. Convert the key and certificate to a PFX file (for SIPS Connect, set your own password)
+openssl pkcs12 -export -in certs/tls.crt -inkey certs/tls.key -out certs/sips-connect.pfx -name sips-connect -password pass:YOUR_PASSWORD
+# 4. Build the CA bundle file before starting Docker (prevents Docker from creating it as a directory)
+cat /etc/ssl/certs/ca-certificates.crt certs/tls.crt > certs/ca-bundle.crt
 ```
 
-Place `tls.crt` and `tls.key` in the appropriate `certs/` directory for your Next.js app, and `keycloak.p12` in the `certs/` directory for Keycloak as referenced in your `docker-compose.yml` files.
+Place `tls.crt`, `tls.key`, `keycloak.p12`, `sips-connect.pfx`, and `ca-bundle.crt` in the `certs/` directory as referenced in `docker-compose.yml`.
+
+## Setting File & Directory Permissions (Linux)
+
+Because the containers run as non-root users (`sips-connect` UID `1654`, `keycloak` UID `1000`, `portal` non-root), run the following commands from the `Connect.Deployment` directory **before** `docker compose up -d`:
+
+```sh
+# Ensure required writable directories exist
+mkdir -p certs keys logs ui-runtime-config
+
+# Make certificates readable by containers
+chmod 755 certs
+chmod 644 certs/tls.crt certs/tls.key certs/keycloak.p12 certs/sips-connect.pfx certs/ca-bundle.crt
+
+# Make mounted config & data files writable by containers (for UI config/API key updates and CoreBank persistence)
+chmod 666 appsettings.json jsonAdapter.json db.json ui-config/settings.json
+
+# Make Data Protection keys, logs, and portal runtime config directories writable
+chmod -R 777 keys logs ui-runtime-config
+```
+
+*(If any files or folders were previously created by `root`/Docker, prefix the `chmod` commands with `sudo`.)*
 
 ---
 ## Deployment Steps
@@ -98,11 +118,12 @@ Place `tls.crt` and `tls.key` in the appropriate `certs/` directory for your Nex
    ```
 
    Then edit the `.env` file and update the variables for your environment. The most important variables are explained at the top of this README.
-4. **Start the Services**: Use Docker Compose to start the services defined in the `docker-compose.yml` file:
+4. **Generate Certificates & Set Permissions**: Follow the **Generating Self-Signed Certificates for HTTPS** and **Setting File & Directory Permissions (Linux)** sections above before starting the containers.
+5. **Start the Services**: Use Docker Compose to start the services defined in the `docker-compose.yml` file:
    ```bash
    docker-compose up -d or docker compose up -d 
    ```
-5. **Access the Application**: Once the services are up and running, access the applications using your host machine's IP address and the ports you configured in your `.env` file. For example:
+6. **Access the Application**: Once the services are up and running, access the applications using your host machine's IP address and the ports you configured in your `.env` file. For example:
 
     - **SIPS Connect API (Swagger):**  
        `http://<HOST_MACHINE_IP>:<SIPS_CONNECT_PORT>/swagger/index.html`
@@ -113,4 +134,4 @@ Place `tls.crt` and `tls.key` in the appropriate `certs/` directory for your Nex
     - **Grafana Dashboard:**  
        `http://<HOST_MACHINE_IP>:<GRAFANA_PORT>/`
 
-    Replace `<HOST_MACHINE_IP>` and the port variables with the values you set in your `.env` file.
+    Replace `<HOST_MACHINE_IP>` and the port variables with the values you set in your `.env` file. The CoreBank Simulator Swagger UI is available at `http://<HOST_MACHINE_IP>:<CB_PORT>/swagger/index.html`; use the configured test API key and secret when authorizing.

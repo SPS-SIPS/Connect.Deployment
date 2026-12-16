@@ -2,7 +2,7 @@ name: ${INSTITUTION_NAME:-agro}-sips-connect
 services:
   sips-connect:
     restart: unless-stopped
-    image: ghcr.io/sps-sips/sps-connect:2.0.3
+    image: somalipaymentswitch/sps-connect:2.0.3
     environment:
       - DB_HOST=${DB_HOST:-sips-connect-db}
       - DB_PORT=5432
@@ -22,6 +22,7 @@ services:
       - ./certs/ca-bundle.crt:/etc/ssl/certs/ca-certificates.crt:ro
     networks:
       - sips-network
+      - sips-shared
   idp:
     image: keycloak/keycloak:26.2.0
     env_file:
@@ -44,6 +45,7 @@ services:
       - "${IDP_PORT:-9031}:${IDP_PORT:-8443}"
     networks:
       - sips-network
+      - sips-shared
   loki:
     image: grafana/loki:2.9.7
     ports:
@@ -79,18 +81,21 @@ services:
     networks:
       - sips-network
   sips-corebank:
-    image: hanad/sips-consumer:1.1.3
+    image: somalipaymentswitch/corebank-simulator:1.0.0
+    restart: unless-stopped
     ports:
-      - "${CB_PORT:-9032}:8080"
-    env_file:
-      - ./.env
+      - "${CB_PORT:-9040}:8080"
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - DbPersistenceFile=/app/db.json
+      - SIPS__ApiKey=${COREBANK_SIMULATOR_API_KEY:-test_api_key}
+      - SIPS__ApiSecret=${COREBANK_SIMULATOR_API_SECRET:-test_api_secret}
     volumes:
       - ./db.json:/app/db.json:rw
-      - ./certs:/certs:ro
     networks:
       - sips-network
   portal:
-    image: abdoulhakim/sips-connect-portal:2.0.0
+    image: somalipaymentswitch/sps-connect-portal:2.0.1
     container_name: ${INSTITUTION_NAME:-agro}sips-portal
     ports:
       - "${PORTAL_PORT:-3000}:3000"
@@ -116,3 +121,6 @@ volumes:
 networks:
   sips-network:
     driver: bridge
+  sips-shared:
+    external: true
+    name: sips-shared
