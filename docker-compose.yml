@@ -2,7 +2,7 @@ name: ${INSTITUTION_NAME:-agro}-sips-connect
 services:
   sips-connect:
     restart: unless-stopped
-    image: somalipaymentswitch/sps-connect:2.0.3
+    image: somalipaymentswitch/sps-connect:2.0.5
     environment:
       - DB_HOST=${DB_HOST:-sips-connect-db}
       - DB_PORT=5432
