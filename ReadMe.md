@@ -42,18 +42,39 @@ To enable HTTPS for Keycloak and the Next.js portal, generate a self-signed cert
 
 ```sh
 # Remember to update the host ip address in san.cnf
-# 1. Generate a private key
-openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout tls.key -out tls.crt -config san.cnf -extensions req_ext
+# 1. Generate a private key and self-signed certificate
+openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout certs/tls.key -out certs/tls.crt -config san.cnf -extensions req_ext
 # 2. Convert the key and certificate to a PKCS#12 file (for Keycloak, set your own password)
-openssl pkcs12 -export -in tls.crt -inkey tls.key -out keycloak.p12 -name keycloak -password pass:YOUR_PASSWORD
-# Change YOUR_PASSWORD to a secure password
-# Change the permissions of the keycloak.p12 file t
-chmod 644 keycloak.p12
-# 4. Convert the key and certificate to a PFX file (for SIPS Connect, set your own password)
-openssl pkcs12 -export -in tls.crt -inkey tls.key -out sips-connect.pfx -name sips-connect -password pass:YOUR_PASSWORD
+openssl pkcs12 -export -in certs/tls.crt -inkey certs/tls.key -out certs/keycloak.p12 -name keycloak -password pass:YOUR_PASSWORD
+# 3. Convert the key and certificate to a PFX file (for SIPS Connect, set your own password)
+openssl pkcs12 -export -in certs/tls.crt -inkey certs/tls.key -out certs/sips-connect.pfx -name sips-connect -password pass:YOUR_PASSWORD
+# 4. Build the CA bundle file before starting Docker (prevents Docker from creating it as a directory)
+#    (If using PAPSS with a self-signed internal TLS cert, append certs/papss-internal-tls.crt as well)
+cat /etc/ssl/certs/ca-certificates.crt certs/tls.crt > certs/ca-bundle.crt
 ```
 
-Place `tls.crt` and `tls.key` in the appropriate `certs/` directory for your Next.js app, and `keycloak.p12` in the `certs/` directory for Keycloak as referenced in your `docker-compose.yml` files.
+Place `tls.crt`, `tls.key`, `keycloak.p12`, `sips-connect.pfx`, and `ca-bundle.crt` in the `certs/` directory as referenced in `docker-compose.yml`.
+
+## Setting File & Directory Permissions (Linux)
+
+Because the containers run as non-root users (`sips-connect` UID `1654`, `keycloak` UID `1000`, `portal` non-root), run the following commands from the `Connect.Deployment` directory **before** `docker compose up -d`:
+
+```sh
+# Ensure required writable directories exist
+mkdir -p certs keys logs ui-runtime-config
+
+# Make certificates readable by containers
+chmod 755 certs
+chmod 644 certs/tls.crt certs/tls.key certs/keycloak.p12 certs/sips-connect.pfx certs/ca-bundle.crt
+
+# Make mounted config files writable by containers (for UI config and API key updates)
+chmod 666 appsettings.json jsonAdapter.json ui-config/settings.json
+
+# Make Data Protection keys, logs, and portal runtime config directories writable
+chmod -R 777 keys logs ui-runtime-config
+```
+
+*(If any files or folders were previously created by `root`/Docker, prefix the `chmod` commands with `sudo`.)*
 
 ---
 ## Deployment Steps
@@ -75,11 +96,12 @@ Place `tls.crt` and `tls.key` in the appropriate `certs/` directory for your Nex
    ```
 
    Then edit the `.env` file and update the variables for your environment. The most important variables are explained at the top of this README.
-4. **Start the Services**: Use Docker Compose to start the services defined in the `docker-compose.yml` file:
+4. **Generate Certificates & Set Permissions**: Follow the **Generating Self-Signed Certificates for HTTPS** and **Setting File & Directory Permissions (Linux)** sections above before starting the containers.
+5. **Start the Services**: Use Docker Compose to start the services defined in the `docker-compose.yml` file:
    ```bash
    docker-compose up -d or docker compose up -d 
    ```
-5. **Access the Application**: Once the services are up and running, access the applications using your host machine's IP address and the ports you configured in your `.env` file. For example:
+6. **Access the Application**: Once the services are up and running, access the applications using your host machine's IP address and the ports you configured in your `.env` file. For example:
 
     - **SIPS Connect API (Swagger):**  
        `http://<HOST_MACHINE_IP>:<SIPS_CONNECT_PORT>/swagger/index.html`

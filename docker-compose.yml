@@ -2,10 +2,11 @@ name: ${INSTITUTION_NAME:-agro}-sips-connect
 services:
   sips-connect:
     restart: unless-stopped
-    image: ghcr.io/sps-sips/sps-connect:2.0.1
+    image: somalipaymentswitch/sps-connect:2.0.5
     environment:
       - DB_HOST=${DB_HOST:-sips-connect-db}
       - DB_PORT=5432
+      - SSL_CERT_FILE=/etc/ssl/certs/ca-certificates.crt
     ports:
       - "${SIPS_CONNECT_PORT:-9030}:8080"   # HTTP (existing)
       - "${SIPS_CONNECT_HTTPS_PORT:-9443}:443"   # HTTPS (new)
@@ -18,8 +19,7 @@ services:
       - ./keys:/app/keys:rw
       - ./appsettings.json:/app/appsettings.json:rw
       - ./jsonAdapter.json:/app/jsonAdapter.json:rw
-      - ./certs/tls.crt:/usr/local/share/ca-certificates/tls.crt:ro
-      - ./certs/papss-internal-tls.crt:/usr/local/share/ca-certificates/papss-internal-tls.crt:ro
+      - ./certs/ca-bundle.crt:/etc/ssl/certs/ca-certificates.crt:ro
     networks:
       - sips-network
   idp:
@@ -96,7 +96,7 @@ services:
     networks:
       - sips-network
   portal:
-    image: abdoulhakim/sips-connect-portal:2.0.0
+    image: somalipaymentswitch/sps-connect-portal:2.0.1
     container_name: ${INSTITUTION_NAME:-agro}sips-portal
     ports:
       - "${PORTAL_PORT:-3000}:3000"
