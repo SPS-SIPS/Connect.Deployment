@@ -25,7 +25,9 @@
                 "recon",
                 "dashboard",
                 "Admin",
-                "logs"
+                "logs",
+                "monitoring",
+                "papss_recall_close"
             ]
         }
     ],
@@ -79,6 +81,16 @@
             {
                 "name": "logs",
                 "description": "View System Logs",
+                "attributes": {}
+            },
+            {
+                "name": "monitoring",
+                "description": "Access Health and Metrics Endpoints",
+                "attributes": {}
+            },
+            {
+                "name": "papss_recall_close",
+                "description": "Close PAPSS Recalls",
                 "attributes": {}
             }
         ]
