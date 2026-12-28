@@ -2,7 +2,7 @@ name: ${INSTITUTION_NAME:-agro}-sips-connect
 services:
   sips-connect:
     restart: unless-stopped
-    image: somalipaymentswitch/sps-connect:2.0.6
+    image: somalipaymentswitch/sps-connect:2.0.7
     environment:
       - DB_HOST=${DB_HOST:-sips-connect-db}
       - DB_PORT=5432
@@ -47,6 +47,7 @@ services:
       - sips-network
       - sips-shared
   loki:
+    profiles: ["monitoring"]
     image: grafana/loki:2.9.7
     ports:
       - "${LOKI_PORT:-3100}:3100"
@@ -54,6 +55,7 @@ services:
     networks:
       - sips-network
   promtail:
+    profiles: ["monitoring"]
     image: grafana/promtail:2.9.7
     volumes:
       - ./logs:/var/log/app
@@ -62,6 +64,7 @@ services:
     networks:
       - sips-network
   grafana:
+    profiles: ["monitoring"]
     image: grafana/grafana:10.4.2
     ports:
       - "${GRAFANA_PORT:-9033}:3000"
@@ -72,6 +75,7 @@ services:
       - ./grafana/provisioning:/etc/grafana/provisioning:ro
       - ./grafana/dashboards:/var/lib/grafana/dashboards:ro
   prometheus:
+    profiles: ["monitoring"]
     image: prom/prometheus:v2.51.2
     ports:
       - "${PROMETHEUS_PORT:-9090}:9090"
